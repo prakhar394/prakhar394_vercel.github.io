@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prakhar Dungarwal • AI & Data Science</title>
+  <meta name="description" content="Prakhar Dungarwal — MS Data Science @ Columbia. Adobe Research • Intuit • Columbia AC4 • Morgan Stanley. LLMs, Agentic AI, RAG, Applied ML." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --ink:#0b1220; --muted:#5b6576; --line:#e5eaf2; --bg:#ffffff; --accent:#2563eb; --chip:#f7f9fc;
+      --card-bg:#ffffff; --shadow:0 6px 20px rgba(15,23,42,.06);
+      --focus:0 0 0 3px rgba(37,99,235,.35);
+      --glass-bg:rgba(255,255,255,.82);
+      --glow:0 8px 24px rgba(37,99,235,.15);
+    }
+    body.dark{
+      --ink:#e5e7eb; --muted:#9aa3b2; --line:#233046; --bg:#0b1220; --accent:#8ab4ff; --chip:#0f172a; --card-bg:#0e1623;
+      --shadow:0 6px 24px rgba(2,6,23,.45);
+      --focus:0 0 0 3px rgba(138,180,255,.35);
+      --glass-bg:rgba(14,22,35,.6);
+      --glow:0 8px 24px rgba(138,180,255,.18);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+      transition:background .25s,color .25s;
+    }
+    a{color:var(--accent);text-decoration:none;transition:opacity .18s, box-shadow .18s}
+    a:hover{opacity:.85}
+    a.link-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px}
+    a.link-btn:hover{box-shadow:var(--glow)}
+    a:focus,button:focus,input:focus{outline:none;box-shadow:var(--focus);border-radius:8px}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+    /* NAV */
+    .nav{position:sticky;top:0;z-index:50;background:var(--glass-bg);backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:56px}
+    .brand{font-weight:900;letter-spacing:.2px}
+    .nav a{color:var(--ink);font-weight:600;margin-left:18px}
+    .btn-toggle{border:none;background:none;font-size:18px;cursor:pointer;transition:transform .25s}
+    .btn-toggle:hover{transform:rotate(15deg)}
+
+    /* LAYOUT */
+    .section{padding:72px 0}
+    .h1{font-size:44px;line-height:1.15;margin:0}
+    .lead{color:var(--muted);font-size:18px;margin-top:12px}
+    .row{display:grid;gap:28px}
+    .row-2{grid-template-columns:1fr}
+    @media(min-width:900px){.row-2{grid-template-columns:0.8fr 1.2fr;align-items:center}}
+    .divider{height:1px;background:var(--line);margin:0}
+
+    /* CHIPS & BUTTONS */
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:12px;color:var(--ink);background:var(--chip);cursor:pointer;transition:transform .1s}
+    .chip:active{transform:scale(.96)}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:10px 14px;border-radius:999px;font-weight:600;cursor:pointer;background:transparent;color:var(--ink);transition:background .15s,border-color .15s,box-shadow .15s, transform .15s}
+    .btn:hover{background:rgba(2,6,23,.04);box-shadow:var(--glow);transform:translateY(-1px)}
+    .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+    /* AVATAR & LOGOS */
+    .avatar{width:260px;height:260px;border-radius:50%;object-fit:cover;border:1px solid var(--line);box-shadow:var(--shadow)}
+    .logo{width:30px;height:30px;border-radius:6px;object-fit:contain;border:1px solid var(--line);background:#fff;margin-right:8px;transition:transform .18s, box-shadow .18s}
+    .logo:hover{transform:scale(1.06);box-shadow:var(--glow)}
+    body.dark .logo{background:#fff}
+
+    /* CARDS */
+    .card{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card-bg);box-shadow:var(--shadow);transition:transform .2s, box-shadow .2s}
+    .card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.12)}
+    .title{font-weight:900;margin:0 0 18px 0}
+    .stack{font-size:14px;color:var(--muted)}
+    .muted{color:var(--muted)}
+
+    /* PROJECT CARD (image-left) */
+    .projects-grid{gap:28px}
+    .project{display:flex;flex-direction:column;gap:18px;border:1px solid var(--line);background:var(--card-bg);border-radius:16px;box-shadow:var(--shadow);padding:18px;overflow:hidden}
+    .project img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+    .project h3{margin:0 0 6px 0}
+    .project .summary{color:#334155}
+    .project .actions{margin-top:8px}
+    .project + .project{margin-top:2px}
+    @media(min-width:880px){
+      .project{flex-direction:row}
+      .project img{width:380px;height:240px}
+      .project .body{flex:1}
+    }
+
+    /* EXPERIENCE CARDS (timeline removed) */
+    .xp-list{display:grid;gap:18px}
+    .xp-card{
+      border:1px solid var(--line);
+      background:var(--card-bg);
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      padding:18px 18px 12px;
+      transition:transform .2s ease, box-shadow .2s ease, border-color .2s;
+    }
+    .xp-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.12);border-color:rgba(37,99,235,.25)}
+    .xp-head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+    .xp-logo{width:36px;height:36px;border-radius:10px;object-fit:contain;border:1px solid var(--line);background:#fff}
+    .xp-company{margin:0;font-weight:800}
+    .xp-sub{margin-top:2px;color:var(--muted)}
+    .xp-role{font-weight:700;color:#334155}
+    .xp-badge{
+      font-size:12px;font-weight:700;white-space:nowrap;
+      padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--chip);
+    }
+    .xp-points{margin:12px 0 4px 24px}
+    .xp-points li{margin:6px 0}
+    @media(max-width:680px){
+      .xp-head{grid-template-columns:auto 1fr;gap:10px}
+      .xp-badge{grid-column:1 / -1;justify-self:start;margin-top:4px}
+    }
+
+    /* Chat Sidebar */
+    .chat-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:60;background:var(--accent);color:#fff;padding:10px 12px;border-radius:10px 0 0 10px;font-weight:800;cursor:pointer;writing-mode:vertical-rl;text-orientation:mixed;letter-spacing:.6px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+    .sidebar{position:fixed;top:0;right:0;height:100vh;width:420px;max-width:92vw;background:var(--glass-bg);backdrop-filter:blur(16px) saturate(160%);border-left:1px solid var(--line);box-shadow:0 0 24px rgba(37,99,235,.35);transform:translateX(100%);transition:transform .32s ease;z-index:70;display:flex;flex-direction:column;border-radius:20px 0 0 20px}
+    .sidebar.open{transform:translateX(0)}
+    .sidebar header{display:flex;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid var(--line)}
+    .side-title{display:flex;align-items:center;gap:10px;font-weight:900}
+    .side-title img{width:28px;height:28px;border-radius:50%;box-shadow:0 0 18px rgba(37,99,235,.5)}
+    .messages{flex:1;overflow:auto;padding:12px}
+    .msg{display:flex;gap:8px;margin:8px 0}
+    .a{flex-direction:row}
+    .b{flex-direction:row-reverse}
+    .avatar-mini{width:28px;height:28px;border-radius:999px;border:1px solid var(--line);object-fit:cover;background:#fff;box-shadow:0 0 18px rgba(37,99,235,.35)}
+    .bubble{max-width:78%;padding:10px 12px;border-radius:16px;border:1px solid var(--line)}
+    .a .bubble{background:var(--chip)}
+    .b .bubble{background:var(--accent);color:#0b1220;border-color:var(--accent)}
+    .sidebar footer{display:flex;gap:8px;align-items:center;padding:10px;border-top:1px solid var(--line)}
+    .sidebar input{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+    .pill-suggest{display:inline-block;border:1px dashed var(--line);padding:6px 10px;border-radius:999px;font-size:12px;margin:4px 6px 0 0;cursor:pointer}
+
+    .footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+
+    /* Reveal Animations */
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    /* Typewriter cursor (blinking) */
+    #typewriter{position:relative;display:inline-block;min-height:1.2em}
+    #typewriter::after{
+      content:""; position:absolute; top:0; bottom:0; width:2px; margin-left:6px;
+      right:-6px; background:var(--ink); opacity:1; animation:blink 1s steps(1,end) infinite;
+    }
+    body.dark #typewriter::after{ background:#e5e7eb }
+    @keyframes blink{50%{opacity:0}}
+
+    /* Skills spacing & badge sizing */
+    .skills-grid{display:grid;gap:18px}
+    @media(min-width:900px){ .skills-grid{grid-template-columns:1fr 1fr} }
+    .badge-wrap{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:12px}
+    .badge-wrap img{height:32px}
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">Prakhar D.</div>
+      <div>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <button id="toggle" class="btn-toggle" aria-label="Toggle theme">🌞</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="section">
+    <div class="wrap">
+      <div class="row row-2">
+        <div style="justify-self:center;text-align:center">
+          <img class="avatar reveal" id="heroAvatar" src="/my_headhot__2_-removebg-preview.png"
+               onerror="this.onerror=null;this.src='https://avatars.githubusercontent.com/u/14235555?v=4';"
+               alt="Prakhar headshot"/>
+        </div>
+        <div class="reveal" style="text-align:left">
+          <h1 class="h1" style="font-size:46px;line-height:1.2;margin-bottom:10px;">
+            Hi, I’m <span style="color:var(--accent)">Prakhar Dungarwal</span> 👋
+          </h1>
+          <h2 id="typewriter" class="lead" style="font-size:22px;color:var(--muted);min-height:34px;"></h2>
+
+          <!-- HERO SUMMARY -->
+          <p class="lead" style="margin-top:8px;max-width:68ch">
+            🎓 MS in Data Science @ Columbia University. <br>
+            📊 I turn data into intelligence, models into products, and AI research into scalable systems—grounded in solid ML:
+            experimental design & A/B testing, feature engineering, NLP, time-series forecasting, and model evaluation. <br>
+            💡 Passionate about LLMs, agentic AI, RAG, and applied data science that drives measurable real-world impact.
+          </p>
+          <p class="muted" style="max-width:68ch;margin-top:6px">
+            <em>“Data science isn’t just about prediction — it’s about understanding the story the data wants to tell.”</em>
+          </p>
+
+          <div class="chips" style="margin:16px 0 8px 0">
+            <span class="chip" data-intent="#experience">Data Science</span>
+            <span class="chip" data-intent="#experience">Machine Learning</span>
+            <span class="chip" data-intent="#experience">NLP</span>
+            <span class="chip" data-intent="#experience">LLMs</span>
+            <span class="chip" data-intent="#experience">Agentic AI</span>
+            <span class="chip" data-intent="#experience">RAG</span>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <a href="#projects" class="btn primary pill"><i class="fa-solid fa-diagram-project"></i> Explore Projects</a>
+            <button class="btn pill" onclick="openChat();"><i class="fa-solid fa-robot"></i> Chat with PRK-AI</button>
+          </div>
+          <p class="muted" style="margin-top:10px">New York, NY • (917) 217-8276 • <a href="mailto:pd2782@columbia.edu">pd2782@columbia.edu</a></p>
+          <p class="muted" style="margin-top:-4px">
+            <a class="link-btn" href="https://www.linkedin.com/in/prakhardungarwal/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a class="link-btn" href="https://www.datascienceportfol.io/prakhar_dungarwal" target="_blank"><i class="fa-solid fa-briefcase"></i> Portfolio</a>
+            <a class="link-btn" href="https://github.com/prakhar394" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <div class="wrap">
+      <h2 class="title reveal">Data Science Projects</h2>
+
+      <div class="grid projects-grid">
+        <article class="project reveal">
+          <img src="img/project1.jpg" alt="CineGraphRAG cover" loading="lazy">
+          <div class="body">
+            <h3>CineGraphRAG — MCP Agent for Movie Recommendations</h3>
+            <p class="summary">
+              A graph-aware reasoning agent that translates natural language into Cypher, queries Neo4j, and returns explainable subgraphs.
+              With LangGraph orchestration and MCP tools, it delivers more relevant, faster recommendations users can trust.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="https://github.com/prakhar394/CineGraphRAG-MCP-Agent" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <img src="img/project2.jpg" alt="CART cover" loading="lazy">
+          <div class="body">
+            <h3>CART — Context-Aware Rendition with Transformers</h3>
+            <p class="summary">
+              A context-sensitive QA assistant that blends fuzzy matching with vector similarity for retrieval, then routes to transformer-based QA.
+              The result is crisp, on-topic answers and noticeably snappier responses for operational search.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="https://www.linkedin.com/in/prakhardungarwal/overlay/1725943372272/single-media-viewer/?profileId=ACoAADIbGxQBxc-5W6Dq6BWxsOI3F1tXZtf39kU"><i class="fab fa-github"></i> View on GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <img src="img/project3.jpg" alt="BRSR Parser cover" loading="lazy">
+          <div class="body">
+            <h3>BRSR Parser — ESG Reporting Toolkit</h3>
+            <p class="summary">
+              An NLP pipeline that parses BRSR sustainability reports, extracts tables and key signals, and standardizes ESG metrics.
+              It reduces manual review, improves consistency, and enables faster analytics for listed companies.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="https://github.com/prakhar394/BRSR-Parser" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <img src="img/project4.jpg" alt="HCR cover" loading="lazy">
+          <div class="body">
+            <h3>Handwritten Character Recognition (CRNN-LSTM)</h3>
+            <p class="summary">
+              A production-ready CRNN-LSTM model trained on IAM to transcribe handwriting with high accuracy.
+              Deployed as an auto-grading helper that speeds up evaluation while outperforming classical HMM baselines.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="https://github.com/prakhar394/HCR" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EXPERIENCE (cards) -->
+  <section id="experience" class="section">
+    <div class="wrap">
+      <h2 class="title reveal">Experience</h2>
+
+      <div class="xp-list">
+        <!-- Adobe -->
+        <article class="xp-card reveal">
+          <header class="xp-head">
+            <img class="xp-logo" src="https://blog.adobe.com/en/publish/2020/05/28/media_1d87bf78b1ce19defbef0c7858b4df696215a4048.png?width=750&format=png&optimize=medium"
+                 onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Adobe_Systems_logo_and_wordmark.svg/512px-Adobe_Systems_logo_and_wordmark.svg.png';"
+                 alt="Adobe">
+            <div class="xp-meta">
+              <h3 class="xp-company">Adobe Research</h3>
+              <div class="xp-sub">New York, NY, USA • <span class="xp-role">Generative AI Researcher</span></div>
+            </div>
+            <span class="xp-badge">Aug 2025 – Present</span>
+          </header>
+          <ul class="xp-points">
+            <li>Developing personalized multimodal LLM frameworks using <b>GPT-4o-v</b> and <b>LLava</b>, defining 10+ evaluation factors for image-edit assessment with <b>95% consistency</b>.</li>
+            <li>Building automated <b>MLLM-as-a-Judge</b> pipelines with <b>RAG</b>, reasoning traces, and agentic tool binding, improving judgment accuracy by <b>20%</b>.</li>
+          </ul>
+        </article>
+
+        <!-- Intuit -->
+        <article class="xp-card reveal">
+          <header class="xp-head">
+            <img class="xp-logo" src="https://logo.clearbit.com/intuit.com"
+                 onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Intuit_Logo.svg/512px-Intuit_Logo_1.svg.png';"
+                 alt="Intuit">
+            <div class="xp-meta">
+              <h3 class="xp-company">Intuit</h3>
+              <div class="xp-sub">Mountain View, CA, USA • <span class="xp-role">AI & Data Science Intern</span></div>
+            </div>
+            <span class="xp-badge">May 2025 – Present</span>
+          </header>
+          <ul class="xp-points">
+            <li>Built an Agentic AI framework using <b>LangGraph</b> and <b>ReAct</b> multi-agent orchestration; reduced ground-truth annotation time by <b>50%</b>.</li>
+            <li>Used <b>GPT-4.5</b> and <b>Claude-3.5-Sonnet</b> with CoT and LLM-as-a-Judge to extract quality markers, improving recall by <b>30%</b> vs. traditional NLP baselines.</li>
+          </ul>
+        </article>
+
+        <!-- Columbia -->
+        <article class="xp-card reveal">
+          <header class="xp-head">
+            <img class="xp-logo" src="https://logo.clearbit.com/columbia.edu"
+                 onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Columbia_University_shield.svg/512px-Columbia_University_shield.svg.png';"
+                 alt="Columbia">
+            <div class="xp-meta">
+              <h3 class="xp-company">Columbia University, Columbia Climate School, AC4 Lab</h3>
+              <div class="xp-sub">New York, NY, USA • <span class="xp-role">AI & Machine Learning Researcher</span></div>
+            </div>
+            <span class="xp-badge">Aug 2024 – Present</span>
+          </header>
+          <ul class="xp-points">
+            <li>Fine-tuned <b>RoBERTa</b> on <b>GoEmotions</b> to classify video emotion (respect vs. contempt), integrating <b>DeepSeek-R1</b> & <b>GPT-4o</b> to target a <b>30%</b> drop in non-peaceful watch time.</li>
+            <li>Built a cloud backend for a Chrome extension using <b>AWS</b> (S3, EC2), <b>LangChain</b>, and <b>YouTube APIs</b>.</li>
+          </ul>
+        </article>
+
+        <!-- Morgan Stanley -->
+        <article class="xp-card reveal">
+          <header class="xp-head">
+            <img class="xp-logo" src="https://logo.clearbit.com/morganstanley.com"
+                 onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Morgan_Stanley_Logo_1.svg/512px-Morgan_Stanley_Logo_1.svg.png';"
+                 alt="Morgan Stanley">
+            <div class="xp-meta">
+              <h3 class="xp-company">Morgan Stanley</h3>
+              <div class="xp-sub">Bengaluru, IN • <span class="xp-role">Senior Data Scientist</span></div>
+            </div>
+            <span class="xp-badge">Jan 2022 – Aug 2024</span>
+          </header>
+          <ul class="xp-points">
+            <li>Shipped a <b>RAG</b> chatbot with <b>LLaMA-3.1-8B-Instruct</b> and <b>all-mpnet-base-v2</b>, cutting query resolution time by <b>60%</b> and annual ops costs by <b>30%</b>.</li>
+            <li>Built a hybrid forecasting stack (<b>CNN</b> + Exponential Smoothing + <b>Prophet</b>) improving accuracy by <b>20%</b> and enabling <b>$1M</b> savings.</li>
+            <li>Led DS/ML ops for enterprise data centers; drove algorithmic improvements and reduced annual spend by <b>20%</b>.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <div class="wrap">
+      <h2 class="title reveal">Skills & Interests</h2>
+
+      <div class="card reveal">
+        <h3>Programming & Tools</h3>
+        <div class="badge-wrap">
+          <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+          <img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white" alt="SQL"/>
+          <img src="https://img.shields.io/badge/R-276DC3?style=for-the-badge&logo=r&logoColor=white" alt="R"/>
+          <img src="https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white" alt="C"/>
+          <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++"/>
+          <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go"/>
+          <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"/>
+          <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"/>
+          <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit"/>
+          <img src="https://img.shields.io/badge/AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS"/>
+          <img src="https://img.shields.io/badge/Azure-0078D4?style=for-the-badge&logo=microsoft-azure&logoColor=white" alt="Azure"/>
+          <img src="https://img.shields.io/badge/Snowpark-29B5E8?style=for-the-badge&logo=snowflake&logoColor=white" alt="Snowpark"/>
+          <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas"/>
+          <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy"/>
+          <img src="https://img.shields.io/badge/Prophet-000000?style=for-the-badge&logo=clockify&logoColor=white" alt="Prophet"/>
+          <img src="https://img.shields.io/badge/Neo4j-018BFF?style=for-the-badge&logo=neo4j&logoColor=white" alt="Neo4j"/>
+        </div>
+      </div>
+
+      <div class="skills-grid" style="margin-top:18px">
+        <div class="card reveal">
+          <h3>Specialized Techniques</h3>
+          <div class="badge-wrap">
+            <img src="https://img.shields.io/badge/Machine%20Learning-102230?style=for-the-badge&logo=python&logoColor=white" alt="ML"/>
+            <img src="https://img.shields.io/badge/Deep%20Learning-111827?style=for-the-badge&logo=tensorflow&logoColor=white" alt="DL"/>
+            <img src="https://img.shields.io/badge/NLP-0A66C2?style=for-the-badge&logo=bookstack&logoColor=white" alt="NLP"/>
+            <img src="https://img.shields.io/badge/Computer%20Vision-2C7BE5?style=for-the-badge&logo=opencv&logoColor=white" alt="CV"/>
+            <img src="https://img.shields.io/badge/AI%20Agents-FFB6C1?style=for-the-badge&logo=react&logoColor=black" alt="AI Agents"/>
+            <img src="https://img.shields.io/badge/Reinforcement%20Learning-0052CC?style=for-the-badge&logo=openai&logoColor=white" alt="RL"/>
+            <img src="https://img.shields.io/badge/RAG-1976D2?style=for-the-badge&logo=neo4j&logoColor=white" alt="RAG"/>
+            <img src="https://img.shields.io/badge/A%2FB%20Testing-EC407A?style=for-the-badge&logo=chartdotjs&logoColor=white" alt="A/B"/>
+            <img src="https://img.shields.io/badge/Time%20Series-9C27B0?style=for-the-badge&logo=clockify&logoColor=white" alt="Time Series"/>
+            <img src="https://img.shields.io/badge/Hybrid%20Forecasting-7E57C2?style=for-the-badge&logo=simpleanalytics&logoColor=white" alt="Hybrid Forecasting"/>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <h3>LLM Tools & Frameworks</h3>
+          <div class="badge-wrap">
+            <img src="https://img.shields.io/badge/LangChain-000000?style=for-the-badge&logo=python&logoColor=white" alt="LangChain"/>
+            <img src="https://img.shields.io/badge/LlamaIndex-FFB000?style=for-the-badge&logo=llama&logoColor=black" alt="LlamaIndex"/>
+            <img src="https://img.shields.io/badge/LangGraph-0F766E?style=for-the-badge&logo=graphql&logoColor=white" alt="LangGraph"/>
+            <img src="https://img.shields.io/badge/ReAct-1F2937?style=for-the-badge&logo=gitbook&logoColor=white" alt="ReAct"/>
+            <img src="https://img.shields.io/badge/OpenAI%20API-412991?style=for-the-badge&logo=openai&logoColor=white" alt="OpenAI"/>
+            <img src="https://img.shields.io/badge/HuggingFace-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="HF"/>
+            <img src="https://img.shields.io/badge/Transformers-FFAE1A?style=for-the-badge&logo=transformers&logoColor=black" alt="Transformers"/>
+            <img src="https://img.shields.io/badge/ChromaDB-8A2BE2?style=for-the-badge&logo=database&logoColor=white" alt="ChromaDB"/>
+            <img src="https://img.shields.io/badge/FAISS-0099E5?style=for-the-badge&logo=meta&logoColor=white" alt="FAISS"/>
+            <img src="https://img.shields.io/badge/MLLM%20(LLava%2FGPT--4o--v)-2E7D32?style=for-the-badge&logo=image&logoColor=white" alt="MLLMs"/>
+            <img src="https://img.shields.io/badge/LLaMA--3.1-111827?style=for-the-badge&logo=alpinedotjs&logoColor=white" alt="LLaMA"/>
+            <img src="https://img.shields.io/badge/all--mpnet--base--v2-0EA5E9?style=for-the-badge&logo=vectorworks&logoColor=white" alt="mpnet"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" style="margin-top:18px">
+        <h3>ML Frameworks</h3>
+        <div class="badge-wrap">
+          <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch"/>
+          <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white" alt="TensorFlow"/>
+          <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn"/>
+          <img src="https://img.shields.io/badge/Keras-D00000?style=for-the-badge&logo=keras&logoColor=white" alt="Keras"/>
+          <img src="https://img.shields.io/badge/Random%20Forest-00796B?style=for-the-badge&logo=treehouse&logoColor=white" alt="Random Forest"/>
+          <img src="https://img.shields.io/badge/XGBoost-E53935?style=for-the-badge&logo=xgboost&logoColor=white" alt="XGBoost"/>
+          <img src="https://img.shields.io/badge/PySpark-F59E0B?style=for-the-badge&logo=apache-spark&logoColor=white" alt="PySpark"/>
+          <img src="https://img.shields.io/badge/JAX-0052CC?style=for-the-badge&logo=google&logoColor=white" alt="JAX"/>
+          <img src="https://img.shields.io/badge/MLflow-0194E2?style=for-the-badge&logo=mlflow&logoColor=white" alt="MLflow"/>
+          <img src="https://img.shields.io/badge/MLOps-FF4088?style=for-the-badge&logo=azuredevops&logoColor=white" alt="MLOps"/>
+          <img src="https://img.shields.io/badge/Caffe-DB4437?style=for-the-badge&logo=google&logoColor=white" alt="Caffe"/>
+          <img src="https://img.shields.io/badge/CRNN/Seq%20Models-4B5563?style=for-the-badge&logo=readthedocs&logoColor=white" alt="CRNN"/>
+          <img src="https://img.shields.io/badge/RoBERTa-1C64F2?style=for-the-badge&logo=readme&logoColor=white" alt="RoBERTa"/>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section">
+    <div class="wrap">
+      <h2 class="title reveal">Education</h2>
+      <div class="grid grid-2">
+        <div class="card reveal">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <img class="logo" src="https://logo.clearbit.com/columbia.edu" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Columbia_University_shield.svg/512px-Columbia_University_shield.svg.png';" alt="Columbia"/>
+            <h3 style="margin:0">Columbia University — M.S. in Data Science</h3>
+          </div>
+          <div class="muted">Aug 2024 – Dec 2025 • New York City, NY, USA • GPA: 3.8/4</div>
+          <p class="stack">Coursework: Applied Machine Learning, Deep Learning for NLP, Probability & Statistics, LLM-Based Generative AI, Causal Inference</p>
+        </div>
+        <div class="card reveal">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <img class="logo" src="https://logo.clearbit.com/vit.ac.in" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/en/thumb/0/0b/Vellore_Institute_of_Technology_seal.svg/512px-Vellore_Institute_of_Technology_seal.svg.png';" alt="VIT"/>
+            <h3 style="margin:0">Vellore Institute of Technology — B.Tech CSE</h3>
+          </div>
+          <div class="muted">Jul 2018 – Jul 2022 • Vellore, IN • GPA: 3.96/4</div>
+          <p class="stack">Coursework: Data Structures & Algorithms, Computer Architecture, Parallel & Distributed Computing, Artificial Intelligence, Robotics</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="wrap">
+      <h2 class="title reveal">Contact</h2>
+      <div class="card reveal" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <div>
+          <div class="muted">Open to opportunities in Data Science, LLMs, RAG & Agentic AI.</div>
+          <div class="muted" style="margin-top:6px">New York, NY • <a href="mailto:pd2782@columbia.edu">pd2782@columbia.edu</a> • (917) 217-8276</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn pill" href="https://www.linkedin.com/in/prakhardungarwal/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          <a class="btn pill" href="https://prakhar394.github.io/" target="_blank"><i class="fa-solid fa-briefcase"></i> Portfolio</a>
+          <a class="btn pill" href="https://github.com/prakhar394" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAL OUTRO -->
+  <section class="section">
+    <div class="wrap">
+      <p class="lead reveal" style="text-align:center;font-size:18px;color:var(--muted);">
+        I love watching <b>F1 races</b> and playing <b>cricket</b>.
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">© <span id="year"></span> Prakhar Dungarwal • Interactive portfolio • GitHub Pages ready</div>
+  </footer>
+
+  <!-- Floating Chat Sidebar: PRK-AI -->
+  <div class="chat-tab" id="chatTab" onclick="openChat()">Chat with PRK-AI</div>
+  <aside class="sidebar" id="sidebar" aria-live="polite">
+    <header>
+      <div class="side-title">
+        <img id="sideAvatar" src="https://avatars.githubusercontent.com/u/14235555?v=4" alt="avatar"/>
+        <div>
+          PRK-AI — Personal Knowledge Agent<br><span class="status muted">online • resume-aware</span>
+        </div>
+      </div>
+      <button class="btn-toggle" onclick="closeChat()" aria-label="Close chat">✕</button>
+    </header>
+    <div class="messages" id="messages">
+      <div class="msg a">
+        <img class="avatar-mini" src="https://avatars.githubusercontent.com/u/14235555?v=4" alt="mini-prakhar"/>
+        <div class="bubble"><b>PRK-AI:</b> Ask about Prakhar’s work at <b>Adobe</b>, <b>Intuit</b>, <b>Columbia</b>, <b>Morgan&nbsp;Stanley</b>, his <b>skills</b>, or <b>projects</b>.</div>
+      </div>
+      <div class="msg a">
+        <img class="avatar-mini" src="https://avatars.githubusercontent.com/u/14235555?v=4" alt="mini-prakhar"/>
+        <div class="bubble">Shortcuts: <span class="pill-suggest" onclick="send('Adobe Research')">Adobe Research</span> <span class="pill-suggest" onclick="send('Intuit intern')">Intuit</span> <span class="pill-suggest" onclick="send('Columbia AC4')">Columbia AC4</span> <span class="pill-suggest" onclick="send('Morgan Stanley (RAG)')">Morgan Stanley</span> <span class="pill-suggest" onclick="send('Show skills')">Skills</span> <span class="pill-suggest" onclick="send('Show projects')">Projects</span></div>
+      </div>
+    </div>
+    <footer>
+      <input id="chatInput" placeholder="Ask about Prakhar’s experience, skills, or projects…" onkeydown="if(event.key==='Enter'){send(this.value); this.value='';}" />
+      <button class="btn primary pill" onclick="const i=document.getElementById('chatInput'); send(i.value); i.value='';">Send</button>
+    </footer>
+  </aside>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle (default light)
+    const toggle = document.getElementById('toggle');
+    (function initTheme(){
+      const saved = localStorage.getItem('theme');
+      if(saved==='dark'){ document.body.classList.add('dark'); toggle.textContent='🌙'; }
+      else { document.body.classList.remove('dark'); toggle.textContent='🌞'; }
+    })();
+    toggle.addEventListener('click',()=>{
+      const isDark = document.body.classList.toggle('dark');
+      toggle.textContent = isDark ? '🌙' : '🌞';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // Typewriter roles + moving cursor
+    const roles = ["Data Scientist", "AI Engineer", "Machine Learning Engineer", "LLM Enthusiast", "F1 Fanatic"];
+    (function typewriterInit(){
+      const el = document.getElementById("typewriter");
+      let i=0, j=0, del=false;
+      const speed=85, hold=1200;
+      function tick(){
+        const t = roles[i];
+        el.textContent = t.substring(0, j);
+        if(!del && j++ === t.length){ del=true; return setTimeout(tick, hold); }
+        if(del && j-- === 0){ del=false; i=(i+1)%roles.length; return setTimeout(tick, 300); }
+        setTimeout(tick, del ? 50 : speed);
+      }
+      tick();
+    })();
+
+    // Reveal on scroll
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    },{threshold:0.12});
+    document.querySelectorAll('.reveal, .xp-card').forEach(el=>io.observe(el));
+
+    // Chip jumps
+    document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{ location.hash = '#experience'; }));
+
+    // Chat sidebar open/close
+    const sidebar = document.getElementById('sidebar');
+    const chatTab = document.getElementById('chatTab');
+    function openChat(){ sidebar.classList.add('open'); chatTab.style.display='none'; setTimeout(()=>document.getElementById('chatInput').focus(),60); }
+    function closeChat(){ sidebar.classList.remove('open'); chatTab.style.display='block'; }
+    window.openChat = openChat; window.closeChat = closeChat;
+
+    // Chat engine (third-person)
+    const M = document.getElementById('messages');
+    const AVATAR_PRAKHAR = 'https://avatars.githubusercontent.com/u/14235555?v=4';
+    const AVATAR_ROBOT = 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f916.svg';
+
+    function avatar(src){
+      const i=document.createElement('img'); i.className='avatar-mini'; i.src=src;
+      return i;
+    }
+    function append(role, html){
+      const row = document.createElement('div'); row.className = 'msg ' + (role==='user'?'b':'a');
+      const img = avatar(role==='user' ? AVATAR_ROBOT : AVATAR_PRAKHAR);
+      const b=document.createElement('div'); b.className='bubble'; b.innerHTML = html;
+      row.appendChild(img); row.appendChild(b);
+      M.appendChild(row); M.scrollTop = M.scrollHeight;
+    }
+    function send(text){
+      const q = (text||'').trim(); if(!q) return; append('user', q);
+      setTimeout(()=>{ respond(q); }, 420);
+    }
+    window.send = send;
+
+    function respond(q){
+      const t = q.toLowerCase();
+      if(t.includes('adobe')){
+        append('bot', '<b>Adobe Research — Generative AI Researcher</b><ul><li>He is developing personalized multimodal LLMs with <b>GPT-4o-v</b> & <b>LLava</b> and robust evaluations.</li><li>He is building <b>MLLM-as-a-Judge</b> with <b>RAG</b> + reasoning traces for scalable research-grade evaluation.</li></ul>');
+        return;
+      }
+      if(t.includes('intuit')){
+        append('bot', '<b>Intuit — AI & Data Science Intern</b><ul><li>He built a multi-agent framework using <b>LangGraph</b> + <b>ReAct</b> that reduced annotation time.</li><li>He extracted quality markers with <b>GPT-4.5</b> & <b>Claude-3.5-Sonnet</b> using CoT and judge-based evals.</li></ul>');
+        return;
+      }
+      if(t.includes('columbia')||t.includes('ac4')){
+        append('bot','<b>Columbia University (AC4 Lab) — AI & ML Researcher</b><ul><li>He fine-tuned <b>RoBERTa</b> with <b>GoEmotions</b> and integrated <b>DeepSeek-R1</b> & <b>GPT-4o</b>.</li><li>He built a cloud backend with <b>AWS</b>, <b>LangChain</b>, and <b>YouTube APIs</b>.</li></ul>');
+        return;
+      }
+      if(t.includes('morgan')){
+        append('bot','<b>Morgan Stanley — Senior Data Scientist</b><ul><li>He shipped a <b>RAG</b> chatbot with <b>LLaMA-3.1-8B</b> & <b>mpnet</b> embeddings.</li><li>He combined <b>CNN</b> + <b>Prophet</b> for forecasting and major cost savings.</li></ul>');
+        return;
+      }
+      if(t.includes('skills')){ append('bot','Try asking about programming, LLMs/Agents, ML frameworks, or cloud experience.'); return; }
+      if(t.includes('project')){ append('bot','He has projects in graph RAG, QA retrieval, ESG parsing, and handwriting OCR.'); return; }
+      if(t.includes('education')){ append('bot','He studied MS Data Science at Columbia and B.Tech CSE at VIT.'); return; }
+      if(t.includes('contact')||t.includes('email')){ append('bot','New York, NY • <a href="mailto:pd2782@columbia.edu">pd2782@columbia.edu</a> • (917) 217-8276'); return; }
+      append('bot','You can ask about <b>Adobe</b>, <b>Intuit</b>, <b>Columbia</b>, <b>Morgan Stanley</b>, or his <b>projects</b>.');
+    }
+  </script>
+</body>
+</html>
