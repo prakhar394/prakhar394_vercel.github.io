@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-label="Columbia University">
+  <!-- Navy background -->
+  <rect width="200" height="200" fill="#003B71"/>
+
+  <g fill="#9CC3E4">
+    <!-- Top cross (center spire) -->
+    <rect x="96.5" y="22" width="7" height="32"/>
+    <rect x="86" y="32" width="28" height="7"/>
+
+    <!-- Center orb below cross -->
+    <circle cx="100" cy="63" r="7"/>
+
+    <!-- Left top orb + stem -->
+    <circle cx="60" cy="72" r="6"/>
+    <rect x="57.5" y="75" width="5" height="10"/>
+
+    <!-- Right top orb + stem -->
+    <circle cx="140" cy="72" r="6"/>
+    <rect x="137.5" y="75" width="5" height="10"/>
+
+    <!-- Thin stem under center orb connecting to crown body -->
+    <rect x="97.5" y="68" width="5" height="14"/>
+
+    <!-- Main crown body: three peaks with arches -->
+    <path d="M 40 125
+             L 40 108
+             Q 40 100, 48 100
+             L 55 100
+             Q 62 100, 62 90
+             L 62 82
+             L 78 95
+             Q 82 85, 90 85
+             L 94 85
+             L 100 72
+             L 106 85
+             L 110 85
+             Q 118 85, 122 95
+             L 138 82
+             L 138 90
+             Q 138 100, 145 100
+             L 152 100
+             Q 160 100, 160 108
+             L 160 125
+             Z"/>
+
+    <!-- Base band -->
+    <rect x="36" y="128" width="128" height="22"/>
+
+    <!-- Small pedestals / feet -->
+    <rect x="46" y="150" width="10" height="6"/>
+    <rect x="95" y="150" width="10" height="6"/>
+    <rect x="144" y="150" width="10" height="6"/>
+  </g>
+
+  <!-- Negative-space crosses on crown body -->
+  <g fill="#003B71">
+    <rect x="73" y="103" width="4" height="16"/>
+    <rect x="67" y="109" width="16" height="4"/>
+    <rect x="123" y="103" width="4" height="16"/>
+    <rect x="117" y="109" width="16" height="4"/>
+  </g>
+</svg>

@@ -1,0 +1,68 @@
+<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="grid1" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e8e8e8" stroke-width="0.5"/>
+    </pattern>
+    <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fafafa"/>
+      <stop offset="1" stop-color="#eeeeee"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg1)"/>
+  <rect width="640" height="400" fill="url(#grid1)"/>
+
+  <!-- edges -->
+  <g stroke="#0a0a0a" stroke-width="1" fill="none" opacity="0.35">
+    <line x1="140" y1="120" x2="320" y2="200"/>
+    <line x1="320" y1="200" x2="500" y2="120"/>
+    <line x1="320" y1="200" x2="190" y2="300"/>
+    <line x1="320" y1="200" x2="450" y2="300"/>
+    <line x1="190" y1="300" x2="450" y2="300"/>
+    <line x1="140" y1="120" x2="300" y2="80"/>
+    <line x1="300" y1="80" x2="500" y2="120"/>
+    <line x1="500" y1="120" x2="570" y2="210"/>
+    <line x1="450" y1="300" x2="570" y2="210"/>
+  </g>
+
+  <!-- edge labels (dashed highlight edges) -->
+  <g stroke="#0a0a0a" stroke-width="1.5" stroke-dasharray="4 3" fill="none" opacity="0.85">
+    <line x1="320" y1="200" x2="500" y2="120"/>
+    <line x1="320" y1="200" x2="190" y2="300"/>
+  </g>
+
+  <!-- nodes -->
+  <g fill="#0a0a0a">
+    <circle cx="140" cy="120" r="5"/>
+    <circle cx="500" cy="120" r="5"/>
+    <circle cx="190" cy="300" r="5"/>
+    <circle cx="450" cy="300" r="5"/>
+    <circle cx="300" cy="80" r="4"/>
+    <circle cx="570" cy="210" r="4"/>
+  </g>
+
+  <!-- center hub -->
+  <circle cx="320" cy="200" r="22" fill="#0a0a0a"/>
+  <circle cx="320" cy="200" r="34" fill="none" stroke="#0a0a0a" stroke-width="1" opacity="0.4"/>
+  <circle cx="320" cy="200" r="48" fill="none" stroke="#0a0a0a" stroke-width="0.6" opacity="0.2"/>
+
+  <!-- node halos -->
+  <g fill="none" stroke="#0a0a0a" stroke-width="0.8" opacity="0.6">
+    <circle cx="140" cy="120" r="12"/>
+    <circle cx="500" cy="120" r="12"/>
+    <circle cx="190" cy="300" r="12"/>
+    <circle cx="450" cy="300" r="12"/>
+  </g>
+
+  <!-- labels -->
+  <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#6b6b6b" letter-spacing="1.5">
+    <text x="112" y="108">film</text>
+    <text x="474" y="108">person</text>
+    <text x="162" y="324">genre</text>
+    <text x="422" y="324">studio</text>
+    <text x="284" y="70">decade</text>
+    <text x="294" y="204" fill="#ffffff" font-weight="700" text-anchor="middle">RAG</text>
+  </g>
+
+  <!-- caption -->
+  <text x="40" y="370" font-family="'JetBrains Mono', monospace" font-size="10" fill="#6b6b6b" letter-spacing="2.5">KNOWLEDGE GRAPH  ·  MCP  ·  LANGGRAPH</text>
+</svg>
